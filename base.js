@@ -4,12 +4,12 @@ window.Base=(()=>{
 const SITE='https://qrhdzrgdsbbvpjqivcgx.supabase.co',CHAVE='sb_publishable_xrBjqNCHuIzHs1kH364XSw_BFLPIcum'; // chave pública, feita para o navegador
 const est={email:'',quando:0,erro:'',pend:0,ocupado:false};let L=[],aviso=()=>{},tS,tF,ses;
 const canal='BroadcastChannel'in window?new BroadcastChannel('consultorio'):null;
-const abre=new Promise((ok,no)=>{const r=indexedDB.open('meu-consultorio',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('docs',{keyPath:'id'});d.createObjectStore('meta',{keyPath:'k'});d.createObjectStore('conf',{keyPath:'n',autoIncrement:true})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const abre=new Promise((ok,no)=>{const r=indexedDB.open('meu-consultorio',2);r.onupgradeneeded=x=>{const d=r.result;if(x.oldVersion<1){d.createObjectStore('docs',{keyPath:'id'});d.createObjectStore('meta',{keyPath:'k'});d.createObjectStore('conf',{keyPath:'n',autoIncrement:true})}if(x.oldVersion<2)d.createObjectStore('arq',{keyPath:'id'})};r.onblocked=()=>{const x=document.querySelector('#ent');if(x)x.textContent='Feche as outras abas do app para concluir a atualização.'};r.onsuccess=()=>{r.result.onversionchange=()=>{r.result.close();location.reload()};ok(r.result)};r.onerror=()=>no(r.error)});
 const tx=async(s,m,f)=>{const d=await abre;return new Promise((ok,no)=>{const t=d.transaction(s,m);let v;f(t.objectStore([].concat(s)[0]),x=>v=x,t);t.oncomplete=()=>ok(v);t.onerror=t.onabort=()=>no(t.error||Error('Falha ao gravar no aparelho'))})};
 const todos=s=>tx(s,'readonly',(o,r)=>{o.getAll().onsuccess=e=>r(e.target.result)});
 const um=(s,k)=>tx(s,'readonly',(o,r)=>{o.get(k).onsuccess=e=>r(e.target.result)});
 const meta=async k=>(await um('meta',k))?.v,poeMeta=(k,v)=>tx('meta','readwrite',o=>{o.put({k,v})});
-const snap=async()=>{const a=await todos('docs');est.pend=a.filter(x=>x.suj).length;return{docs:a.filter(x=>!x.del).map(x=>({id:x.id,exists:true,data:()=>x.v})),metadata:{fromCache:false}}};
+const snap=async()=>{const a=await todos('docs');est.pend=a.filter(x=>x.suj).length+(await todos('arq')).filter(x=>x.suj).length;return{docs:a.filter(x=>!x.del).map(x=>({id:x.id,exists:true,data:()=>x.v})),metadata:{fromCache:false}}};
 const toca=(fora)=>{clearTimeout(tF);tF=setTimeout(async()=>{const s=await snap();L.forEach(f=>f(s));aviso()},30);if(!fora)canal?.postMessage(1)};
 if(canal)canal.onmessage=()=>toca(true);
 const muda=(id,v,del)=>tx('docs','readwrite',o=>{o.get(id).onsuccess=e=>{const a=e.target.result;o.put({id,v,del:!!del,mod:Math.max(Date.now(),(a?.mod||0)+1),suj:1,srv:a?.srv})}}).then(()=>{toca();agenda()});
@@ -38,11 +38,17 @@ const ciclo=async()=>{if(!await fresca())return;let cur=await meta('cur'),ult=cu
  const s=(await todos('docs')).filter(x=>x.suj).sort((a,b)=>(b.id==='cofre')-(a.id==='cofre'));
  for(let i=0;i<s.length;i+=100){const q=s.slice(i,i+100),r=await pede('/rest/v1/registros?on_conflict=dono,id&select=id,srv,mod',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify(q.map(x=>({id:x.id,dados:x.v,mod:x.mod,apagado:x.del})))});
   await tx('docs','readwrite',o=>{for(const y of r)o.get(y.id).onsuccess=e=>{const a=e.target.result;a.srv=y.srv;if(a.mod===y.mod)delete a.suj;o.put(a)}})}
+ for(const a of(await todos('arq')).filter(x=>x.suj)){const c=ses.uid+'/'+a.id;if(a.del){await arqPede('object/anexos/'+c,{method:'DELETE'},[400,404]);await tx('arq','readwrite',o=>{o.delete(a.id)})}else{await arqPede('object/anexos/'+c,{method:'POST',headers:{'x-upsert':'true','Content-Type':'application/octet-stream'},body:a.b});await tx('arq','readwrite',o=>{o.get(a.id).onsuccess=e=>{const x=e.target.result;if(x&&!x.del){delete x.suj;o.put(x)}}})}}
  est.quando=Date.now();await poeMeta('quando',est.quando)};
+/* anexos: bytes já criptografados; sobem para a pasta privada da conta e descem só quando abertos */
+const arqPede=async(c,o={},tolera=[])=>{const r=await fetch(SITE+'/storage/v1/'+c,{...o,headers:{apikey:CHAVE,Authorization:'Bearer '+ses.access_token,...o.headers}});if(!r.ok&&!tolera.includes(r.status))throw Error('Não foi possível sincronizar um anexo (erro '+r.status+').');return r};
+const arqPoe=(id,b)=>tx('arq','readwrite',o=>{o.put({id,b,suj:1})}).then(()=>{toca();agenda()});
+const arqLe=async id=>{const a=await um('arq',id);if(a?.b)return a.b;if(!await fresca())throw Error('Este anexo está no outro aparelho. Conecte sua conta para baixar.');const b=await(await arqPede('object/authenticated/anexos/'+ses.uid+'/'+id)).arrayBuffer();await tx('arq','readwrite',o=>{o.put({id,b})});return b};
+const arqTira=(id,soAqui)=>tx('arq','readwrite',o=>{soAqui?o.delete(id):o.put({id,del:1,suj:1})}).then(()=>{if(!soAqui)agenda()});
 let em;const sincroniza=()=>em||(em=(async()=>{est.ocupado=true;try{const f=()=>ciclo();await(navigator.locks?navigator.locks.request('consultorio-sync',f):f());est.erro=''}catch(x){est.erro=trad(x).message}est.ocupado=false;em=null;await snap();aviso()})());
 addEventListener('online',sincroniza);document.addEventListener('visibilitychange',sincroniza);setInterval(()=>{if(!document.hidden)sincroniza()},6e4);
 (async()=>{est.quando=await meta('quando')||0;navigator.storage?.persist?.();sincroniza()})();
-return{est,entrar,criar,sair,sincroniza,aoMudar:f=>aviso=f,conflitos:()=>todos('conf'),tiraConflito:n=>tx('conf','readwrite',o=>{o.delete(n)}),
+return{est,arqPoe,arqLe,arqTira,entrar,criar,sair,sincroniza,aoMudar:f=>aviso=f,conflitos:()=>todos('conf'),tiraConflito:n=>tx('conf','readwrite',o=>{o.delete(n)}),
  use:async n=>({db:{doc,collection:()=>({get:snap,onSnapshot:f=>{L.push(f);toca(true)}})},user:{id:async()=>'local'},
  downloads:{save:async({filename,data})=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data])),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}}})[n]}
 })();

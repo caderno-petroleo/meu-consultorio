@@ -26,7 +26,8 @@ Feed privado entre paciente e psicólogo, numa página separada: texto, foto, de
 - [x] Modo demonstração em Ajustes (cria e apaga pacientes fictícios)
 - [ ] 2. Dia a dia: completar as telas
   - [x] Agenda: dia, lista, mudar as seguintes, serviços, locais, duplicar, quem cancelou, desfazer, Google só "Ocupado"
-  - [ ] Pacientes, famílias, prontuário e anexos
+  - [x] Pacientes: famílias, anamneses, texto formatado, anexos, planejamento, filtros, importar lista
+  - [ ] Grupos e casais; anexos dentro do backup
   - [ ] Mensagens e documentos
   - [ ] Financeiro
   - [x] Endereço próprio: caderno-petroleo.github.io/meu-consultorio (separado do Nossos Rolês). O diário terá outro

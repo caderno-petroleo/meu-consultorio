@@ -19,3 +19,10 @@ $$ begin new.srv := pg_catalog.clock_timestamp(); return new; end $$;
 revoke all on function public.carimba() from public, anon, authenticated;
 create trigger registros_carimba before insert or update on public.registros
   for each row execute function public.carimba();
+
+-- Anexos: arquivos já criptografados no aparelho, em pasta privada de cada conta
+insert into storage.buckets (id, name, public, file_size_limit) values ('anexos','anexos',false,12582912);
+create policy anexos_le on storage.objects for select to authenticated using (bucket_id = 'anexos' and (storage.foldername(name))[1] = (select auth.uid())::text);
+create policy anexos_cria on storage.objects for insert to authenticated with check (bucket_id = 'anexos' and (storage.foldername(name))[1] = (select auth.uid())::text);
+create policy anexos_troca on storage.objects for update to authenticated using (bucket_id = 'anexos' and (storage.foldername(name))[1] = (select auth.uid())::text) with check (bucket_id = 'anexos' and (storage.foldername(name))[1] = (select auth.uid())::text);
+create policy anexos_apaga on storage.objects for delete to authenticated using (bucket_id = 'anexos' and (storage.foldername(name))[1] = (select auth.uid())::text);
