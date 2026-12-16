@@ -23,6 +23,7 @@ Feed privado entre paciente e psicólogo, numa página separada: texto, foto, de
 
 ## Etapas
 - [x] 1. Base: senha, sincronização, backup, termos, guarda, material restrito, espaço do contrato (falta testar no aparelho real)
+- [x] Modo demonstração em Ajustes (cria e apaga pacientes fictícios)
 - [ ] 2. Dia a dia: completar as telas
 - [ ] 3. Diário, reescrita sem nomes, posts, secretária (só agenda, desligada)
 
