@@ -1,4 +1,4 @@
-const V='consultorio-2',F=['./','index.html','app.js','base.js','manifest.webmanifest','icone.svg'];
+const V='consultorio-3',F=['./','index.html','app.js','base.js','manifest.webmanifest','icone.svg'];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('consultorio-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
