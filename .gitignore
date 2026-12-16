@@ -1,0 +1,5 @@
+*.json
+*.docx
+*.csv
+*.pdf
+.env
