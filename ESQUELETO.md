@@ -29,7 +29,7 @@ Feed privado entre paciente e psicólogo, numa página separada: texto, foto, de
   - [ ] Pacientes, famílias, prontuário e anexos
   - [ ] Mensagens e documentos
   - [ ] Financeiro
-  - [ ] Endereço próprio, antes de pacientes reais
+  - [x] Endereço próprio: caderno-petroleo.github.io/meu-consultorio (separado do Nossos Rolês). O diário terá outro
 - [ ] 3. Diário, reescrita sem nomes, posts, secretária (só agenda, desligada)
 
 ## Fora
