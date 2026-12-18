@@ -27,8 +27,8 @@ App pessoal de atendimentos em psicologia. Este arquivo é a anotação do combi
   - [x] Formulários próprios, exportar lista (protegida por senha), anexos no backup, prazo de guarda ajustável
   - [x] Mensagens: aviso de novo horário, remarcação, cancelamento e falta; agenda do dia só com iniciais; mensagens de cada sessão. Documentos: atestado, laudo, parecer, protocolo de entrega, logo e páginas numeradas
   - [x] Financeiro: pacotes, parcelas, previsão, despesas repetidas, recibos e notas por data de pagamento, planilha para a contadora
-  - Fiscal: recebe mais no CPF e também no CNPJ. A contadora emite os recibos a partir de dez/2026. CNPJ técnico (cadastro do CPF) em 2027: falta confirmar com ela se emite nota além do Receita Saúde
-  - [ ] Página da contadora: acesso próprio e limitado, só com o financeiro
+  - Fiscal: recebe mais no CPF e também no CNPJ. A contadora emite a partir de dez/2026. De 2027 em diante, no CPF, são dois documentos (orientação do CRP-MG, 17/12/2026): Receita Saúde no dia do pagamento e NFS-e com o CNPJ técnico no mês do atendimento
+  - [x] Página da contadora (pasta contabilidade/): convite único, senha própria, meses criptografados, marca de emissão. Dados reais só com o termo de sigilo assinado
   - [x] Endereço próprio: caderno-petroleo.github.io/meu-consultorio (separado do Nossos Rolês).
 - [ ] 3. Etapa 3
   - [x] Reescrita sem nomes: no prontuário, nas sessões e em Documentos

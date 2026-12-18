@@ -1,0 +1,23 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contabilidade</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0d4757">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'unsafe-inline';img-src 'self';connect-src https://qrhdzrgdsbbvpjqivcgx.supabase.co;base-uri 'none';form-action 'none'">
+<link rel="icon" href="../icone.svg">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1f);--ink:light-dark(#10282f,#e8f1f3);--soft:light-dark(#556a71,#a3b8be);--line:light-dark(#d5dfe2,#2a4048);--act:light-dark(#0d4757,#8fd3e6);--on:light-dark(#fff,#0c1a1f);--tint:light-dark(#e6f0f3,#16303a);--sun:#ffd24a;--bad:light-dark(#b3261e,#ffb0a8)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
+h1{font-size:30px;line-height:1.15;margin:0}h2{font-size:20px;margin:32px 0 6px}p{margin:8px 0;max-width:68ch}
+main{max-width:980px;margin:0 auto;padding:28px 18px 70px}header{background:#0d4757;color:#fff}header>div{max-width:980px;margin:0 auto;padding:8px 18px;display:flex;justify-content:space-between;align-items:center}header button{background:none;color:#fff;border-color:#5d8794}
+button{font:600 15px/1.2 system-ui,sans-serif;min-height:44px;padding:10px 15px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}button:disabled{opacity:.5;cursor:default}
+.pri{background:var(--act);color:var(--on);border-color:var(--act)}.bad{color:var(--bad)}.lnk{border:0;background:none;padding:4px 6px;color:var(--act);min-height:36px}
+input,select{font:16px/1.4 system-ui,sans-serif;width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}input[type=checkbox]{width:22px;height:22px;min-height:22px;flex:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}[hidden]{display:none!important}
+.s{color:var(--soft);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+form{display:grid;gap:14px;max-width:420px;margin-top:18px}label{font-weight:600;font-size:15px;display:grid;gap:4px}.ck{display:flex;gap:10px;align-items:center;font-weight:500}
+.fig{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;border-block:1px solid var(--line);padding:14px 0;margin:18px 0}.fig strong{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 0}.li>:last-child{justify-content:flex-end}.hr{font-weight:700}
+.tag{font-size:13px;font-weight:600;padding:2px 9px;border-radius:20px;background:var(--tint)}.ok{background:var(--act);color:var(--on)}
+.doc{font-variant-numeric:tabular-nums}
+@media(max-width:640px){.li{grid-template-columns:40px minmax(0,1fr)}.li>:last-child{grid-column:1/-1;justify-content:flex-start}}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(460px,calc(100vw - 24px));padding:22px}dialog::backdrop{background:#04141ab0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;z-index:99;width:max-content;max-width:90vw}
+</style></head><body><header id="topo" hidden><div><b id="quem">Contabilidade</b><button id="tranca">Trancar</button></div></header><main id="m"></main><dialog id="d"></dialog><div id="toast" role="status" hidden></div><script src="contab.js"></script></body></html>
