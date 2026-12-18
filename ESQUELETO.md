@@ -27,7 +27,8 @@ Feed privado entre paciente e psicólogo, numa página separada: texto, foto, de
 - [ ] 2. Dia a dia: completar as telas
   - [x] Agenda: dia, lista, mudar as seguintes, serviços, locais, duplicar, quem cancelou, desfazer, Google só "Ocupado"
   - [x] Pacientes: famílias, anamneses, texto formatado, anexos, planejamento, filtros, importar lista
-  - [ ] Grupos e casais; anexos dentro do backup
+  - [x] Formulários próprios, exportar lista (protegida por senha), anexos no backup, prazo de guarda ajustável
+  - [ ] Grupos e casais
   - [ ] Mensagens e documentos
   - [ ] Financeiro
   - [x] Endereço próprio: caderno-petroleo.github.io/meu-consultorio (separado do Nossos Rolês). O diário terá outro
@@ -35,3 +36,10 @@ Feed privado entre paciente e psicólogo, numa página separada: texto, foto, de
 
 ## Fora
 16 cadastro por link, 24 escalas prontas, 27 formulário por link, 32 documento por link, 44 pagamentos, 45 ditado, 48 sugestões de IA, 49 prontuário por IA, 50 transcrição, 51 site de agendamento, 53 Primeira Sessão, 56 central de avisos, 57 digital e duas etapas.
+
+## Dúvidas para o CRP (setor de Orientação) ou um advogado
+1. Guarda: 5 anos (Resolução CFP 1/2009) ou 20 anos (Lei 13.787/2018)? Até a resposta, o app usa 20.
+2. App próprio, com dados criptografados em servidor de terceiro (Supabase, São Paulo): o que precisa constar no termo?
+3. Registro só digital: precisa de assinatura com certificado digital?
+4. Adolescentes: o que o responsável pode ver e quem assina o termo?
+5. Diário do paciente: entra no prontuário? Como avisar que não é canal de urgência?

@@ -43,7 +43,7 @@ const ciclo=async()=>{if(!await fresca())return;let cur=await meta('cur'),ult=cu
 /* anexos: bytes já criptografados; sobem para a pasta privada da conta e descem só quando abertos */
 const arqPede=async(c,o={},tolera=[])=>{const r=await fetch(SITE+'/storage/v1/'+c,{...o,headers:{apikey:CHAVE,Authorization:'Bearer '+ses.access_token,...o.headers}});if(!r.ok&&!tolera.includes(r.status))throw Error('Não foi possível sincronizar um anexo (erro '+r.status+').');return r};
 const arqPoe=(id,b)=>tx('arq','readwrite',o=>{o.put({id,b,suj:1})}).then(()=>{toca();agenda()});
-const arqLe=async id=>{const a=await um('arq',id);if(a?.b)return a.b;if(!await fresca())throw Error('Este anexo está no outro aparelho. Conecte sua conta para baixar.');const b=await(await arqPede('object/authenticated/anexos/'+ses.uid+'/'+id)).arrayBuffer();await tx('arq','readwrite',o=>{o.put({id,b})});return b};
+const arqLe=async(id,solto)=>{const a=await um('arq',id);if(a?.b)return a.b;if(!await fresca())throw Error('Este anexo está no outro aparelho. Conecte sua conta para baixar.');const b=await(await arqPede('object/authenticated/anexos/'+ses.uid+'/'+id)).arrayBuffer();if(!solto)await tx('arq','readwrite',o=>{o.put({id,b})});return b};
 const arqTira=(id,soAqui)=>tx('arq','readwrite',o=>{soAqui?o.delete(id):o.put({id,del:1,suj:1})}).then(()=>{if(!soAqui)agenda()});
 let em;const sincroniza=()=>em||(em=(async()=>{est.ocupado=true;try{const f=()=>ciclo();await(navigator.locks?navigator.locks.request('consultorio-sync',f):f());est.erro=''}catch(x){est.erro=trad(x).message}est.ocupado=false;em=null;await snap();aviso()})());
 addEventListener('online',sincroniza);document.addEventListener('visibilitychange',sincroniza);setInterval(()=>{if(!document.hidden)sincroniza()},6e4);
