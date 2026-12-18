@@ -5,7 +5,7 @@
   Regras: custo zero; aparelho primeiro; nuvem só com dados criptografados; nunca dados de pacientes no GitHub.
   Telas: Hoje, Agenda, Pacientes, Mensagens, Financeiro, Modelos, Ajustes.
   Etapa 1: base (senha, sincronização, backup, termos, guarda, material restrito). Etapa 2: completar as telas.
-  Etapa 3: diário do paciente em feed, reescrita sem nomes, posts, secretária só com agenda.
+  Etapa 3: reescrita sem nomes, posts, secretária só com agenda.
   Arquivos: app.js (telas e criptografia), base.js (aparelho e sincronização), sw.js (uso sem internet), banco.sql.
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'unsafe-inline';img-src 'self' data: blob:;media-src blob:;connect-src 'self' https://qrhdzrgdsbbvpjqivcgx.supabase.co;manifest-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
@@ -24,6 +24,7 @@ input,select,textarea{font:16px/1.4 system-ui,sans-serif;width:100%;min-height:4
 textarea{min-height:130px;resize:vertical}input[type=checkbox]{width:22px;min-height:22px;height:22px;flex:none}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .s{color:var(--soft);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}.g{flex:1 1 180px}
+button:disabled{opacity:.45;cursor:default}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #app{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100%}
@@ -60,6 +61,5 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}form la
 <div id="app" hidden><nav id="nav" aria-label="Seções"></nav><main id="m"></main></div>
 <dialog id="d"></dialog><div id="toast" role="status" hidden></div>
 <script src="base.js"></script>
-<script src="feed.js"></script>
 <script src="app.js"></script>
 </body></html>
