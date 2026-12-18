@@ -32,7 +32,7 @@ Feed privado entre paciente e psicólogo, numa página separada: texto, foto, de
   - [ ] Financeiro
   - [x] Endereço próprio: caderno-petroleo.github.io/meu-consultorio (separado do Nossos Rolês). O diário terá outro
 - [ ] 3. Etapa 3
-  - [ ] Diário: página do paciente, aba do psicólogo e regras do banco prontas e testadas; tabelas criadas no Supabase em 18/12/2026; falta o endereço separado (constante DIARIO no app.js)
+  - [ ] Diário: página do paciente, aba do psicólogo e regras do banco prontas e testadas; tabelas criadas no Supabase em 18/12/2026; endereço: diario-pessoal.github.io (constante DIARIO no app.js); falta testar no celular
   - [ ] Reescrita sem nomes, posts, secretária (só agenda, desligada)
 
 ## Decisões sobre diário e prontuário
