@@ -55,5 +55,5 @@ const monta=({api,bruta,canal,eu,nomes,acoes,aviso,aoCfg,aoMudar,antes=''})=>{
  $('[data-novo]',el).onsubmit=x=>{x.preventDefault();const t=$('[data-txt]',el),v=t.value.trim(),b=$('.pri',x.target);if(grav)return aviso('Pare a gravação antes de publicar.');if(!v&&!anexos.length)return;b.disabled=true;b.textContent='Enviando…';pede(async()=>{await envia({tp:'post',txt:v},anexos);t.value='';anexos=[];previa()}).finally(()=>{b.disabled=false;b.textContent='Publicar'})}};
  const roda=()=>{if(!document.hidden&&vivo)atualiza().catch(x=>{if(primeira)est(x.message);if(x.fim)para()})};const rel=setInterval(roda,3e4);document.addEventListener('visibilitychange',roda);
  const para=()=>{vivo=false;grav?.stop();clearInterval(rel);document.removeEventListener('visibilitychange',roda);url.forEach(u=>URL.revokeObjectURL(u));el.remove()};
- roda();return{el,para,envia,atualiza,itens:()=>[...I.values()]}};
+ roda();return{el,para,envia,atualiza,midia,itens:()=>[...I.values()]}};
 return{monta,novoId,hex,b64,un,importa,fecha,abre}})();
