@@ -19,7 +19,7 @@ App pessoal de atendimentos em psicologia. Este arquivo é a anotação do combi
 7. Ajustes: dados, logo, senha, sincronização, backup, prazo de guarda
 
 ## Diário do paciente (etapa 3)
-Feed privado entre paciente e psicólogo, numa página separada: texto, foto, desenho, áudio curto e escalas que viram gráfico. Sem curtidas nem contato entre pacientes. Aviso de que não é acompanhado em tempo real. Menores só com autorização do responsável e combinado de sigilo com o adolescente.
+Feed privado entre paciente e psicólogo, numa página separada: texto, foto, desenho e áudio curto. É só um espaço para compartilhar: sem propostas, tarefas nem perguntas. O psicólogo só comenta. Sem curtidas nem contato entre pacientes. Aviso de que não é acompanhado em tempo real. Menores só com autorização do responsável e combinado de sigilo com o adolescente.
 
 ## Etapas
 - [x] 1. Base: senha, sincronização, backup, termos, guarda, material restrito, espaço do contrato (falta testar no aparelho real)
@@ -32,7 +32,7 @@ Feed privado entre paciente e psicólogo, numa página separada: texto, foto, de
   - [ ] Financeiro
   - [x] Endereço próprio: caderno-petroleo.github.io/meu-consultorio (separado do Nossos Rolês). O diário terá outro
 - [ ] 3. Etapa 3
-  - [ ] Diário: página do paciente, aba do psicólogo e regras do banco prontas e testadas; falta criar as tabelas no Supabase (parte final de banco.sql) e o endereço separado (constante DIARIO no app.js)
+  - [ ] Diário: página do paciente, aba do psicólogo e regras do banco prontas e testadas; tabelas criadas no Supabase em 18/12/2026; falta o endereço separado (constante DIARIO no app.js)
   - [ ] Reescrita sem nomes, posts, secretária (só agenda, desligada)
 
 ## Decisões sobre diário e prontuário
