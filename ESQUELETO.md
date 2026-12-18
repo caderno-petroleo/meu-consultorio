@@ -28,14 +28,19 @@ Feed privado entre paciente e psicólogo, numa página separada: texto, foto, de
   - [x] Agenda: dia, lista, mudar as seguintes, serviços, locais, duplicar, quem cancelou, desfazer, Google só "Ocupado"
   - [x] Pacientes: famílias, anamneses, texto formatado, anexos, planejamento, filtros, importar lista
   - [x] Formulários próprios, exportar lista (protegida por senha), anexos no backup, prazo de guarda ajustável
-  - [ ] Grupos e casais
   - [ ] Mensagens e documentos
   - [ ] Financeiro
   - [x] Endereço próprio: caderno-petroleo.github.io/meu-consultorio (separado do Nossos Rolês). O diário terá outro
-- [ ] 3. Diário, reescrita sem nomes, posts, secretária (só agenda, desligada)
+- [ ] 3. Etapa 3
+  - [ ] Diário: página do paciente, aba do psicólogo e regras do banco prontas e testadas; falta criar as tabelas no Supabase (parte final de banco.sql) e o endereço separado (constante DIARIO no app.js)
+  - [ ] Reescrita sem nomes, posts, secretária (só agenda, desligada)
+
+## Decisões sobre diário e prontuário
+- O diário é um espaço próprio e também pode alimentar o prontuário: nada entra sozinho, o psicólogo escolhe o que registrar.
+- O responsável legal pode pedir acesso ao prontuário. Com menores, o app sugere Material restrito e não copia as palavras do adolescente.
 
 ## Fora
-16 cadastro por link, 24 escalas prontas, 27 formulário por link, 32 documento por link, 44 pagamentos, 45 ditado, 48 sugestões de IA, 49 prontuário por IA, 50 transcrição, 51 site de agendamento, 53 Primeira Sessão, 56 central de avisos, 57 digital e duas etapas.
+Grupos e casais. 16 cadastro por link, 24 escalas prontas, 27 formulário por link, 32 documento por link, 44 pagamentos, 45 ditado, 48 sugestões de IA, 49 prontuário por IA, 50 transcrição, 51 site de agendamento, 53 Primeira Sessão, 56 central de avisos, 57 digital e duas etapas.
 
 ## Dúvidas para o CRP (setor de Orientação) ou um advogado
 1. Guarda: 5 anos (Resolução CFP 1/2009) ou 20 anos (Lei 13.787/2018)? Até a resposta, o app usa 20.

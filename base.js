@@ -48,7 +48,8 @@ const arqTira=(id,soAqui)=>tx('arq','readwrite',o=>{soAqui?o.delete(id):o.put({i
 let em;const sincroniza=()=>em||(em=(async()=>{est.ocupado=true;try{const f=()=>ciclo();await(navigator.locks?navigator.locks.request('consultorio-sync',f):f());est.erro=''}catch(x){est.erro=trad(x).message}est.ocupado=false;em=null;await snap();aviso()})());
 addEventListener('online',sincroniza);document.addEventListener('visibilitychange',sincroniza);setInterval(()=>{if(!document.hidden)sincroniza()},6e4);
 (async()=>{est.quando=await meta('quando')||0;navigator.storage?.persist?.();sincroniza()})();
-return{est,arqPoe,arqLe,arqTira,entrar,criar,sair,sincroniza,aoMudar:f=>aviso=f,conflitos:()=>todos('conf'),tiraConflito:n=>tx('conf','readwrite',o=>{o.delete(n)}),
+const rede=async(c,o)=>{try{if(!await fresca())throw Error('Conecte sua conta em Ajustes para usar o diário.');return await pede(c,o)}catch(x){throw trad(x)}};
+return{est,rede,arqPoe,arqLe,arqTira,entrar,criar,sair,sincroniza,aoMudar:f=>aviso=f,conflitos:()=>todos('conf'),tiraConflito:n=>tx('conf','readwrite',o=>{o.delete(n)}),
  use:async n=>({db:{doc,collection:()=>({get:snap,onSnapshot:f=>{L.push(f);toca(true)}})},user:{id:async()=>'local'},
  downloads:{save:async({filename,data})=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data])),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}}})[n]}
 })();
