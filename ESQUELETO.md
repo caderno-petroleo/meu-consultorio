@@ -25,8 +25,9 @@ App pessoal de atendimentos em psicologia. Este arquivo é a anotação do combi
   - [x] Agenda: dia, lista, mudar as seguintes, serviços, locais, duplicar, quem cancelou, desfazer, Google só "Ocupado"
   - [x] Pacientes: famílias, anamneses, texto formatado, anexos, planejamento, filtros, importar lista
   - [x] Formulários próprios, exportar lista (protegida por senha), anexos no backup, prazo de guarda ajustável
-  - [ ] Mensagens e documentos
-  - [ ] Financeiro
+  - [x] Mensagens: aviso de novo horário, remarcação, cancelamento e falta; agenda do dia só com iniciais; mensagens de cada sessão. Documentos: atestado, laudo, parecer, protocolo de entrega, logo e páginas numeradas
+  - [ ] Financeiro: pacotes, parcelas, previsão, dados do Receita Saúde
+  - [ ] Página da contadora: acesso próprio e limitado, só com o financeiro
   - [x] Endereço próprio: caderno-petroleo.github.io/meu-consultorio (separado do Nossos Rolês).
 - [ ] 3. Etapa 3
   - [x] Reescrita sem nomes: no prontuário, nas sessões e em Documentos
